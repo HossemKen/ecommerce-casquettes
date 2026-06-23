@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-ar: "Tajawal", var(--font-sans);
+}
+
+@layer base {
+  * {
+    @apply border-ink-line;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-bone font-sans antialiased;
+    background-image:
+      radial-gradient(60rem 60rem at 80% -10%, rgba(204, 255, 0, 0.06), transparent 60%),
+      radial-gradient(50rem 50rem at -10% 20%, rgba(204, 255, 0, 0.04), transparent 55%);
+    background-attachment: fixed;
+  }
+  /* Arabic typography */
+  html.font-ar body {
+    font-family: var(--font-ar), var(--font-sans), sans-serif;
+  }
+  ::selection {
+    background: #ccff00;
+    color: #0a0a0b;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .display {
+    @apply font-display uppercase leading-[0.9] tracking-tight;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-volt {
+    @apply btn bg-volt text-ink hover:bg-volt-glow hover:shadow-volt;
+  }
+  .btn-outline {
+    @apply btn border border-ink-line bg-transparent text-bone hover:border-volt hover:text-volt;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:text-bone;
+  }
+  .input {
+    @apply w-full rounded-xl border border-ink-line bg-ink-soft px-4 py-3 text-bone placeholder:text-muted/60 outline-none transition focus:border-volt focus:ring-2 focus:ring-volt/20;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted;
+  }
+  .card {
+    @apply rounded-2xl border border-ink-line bg-ink-card;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-ink-line px-3 py-1 text-xs font-medium text-muted;
+  }
+}
+
+/* Hide scrollbar for horizontal scrollers but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0b;
+}
+::-webkit-scrollbar-thumb {
+  background: #26262c;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a42;
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1.5px #26262c;
+  color: transparent;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
